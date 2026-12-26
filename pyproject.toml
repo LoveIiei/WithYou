@@ -1,0 +1,45 @@
+[project]
+name = "virtual-partner"
+version = "0.2.0"
+description = "Local AI desktop companion: FastAPI + Gemini + pgvector memory + voice"
+readme = "README.md"
+requires-python = ">=3.13, <3.14"
+dependencies = [
+    # Web server
+    "fastapi>=0.128.0",
+    "uvicorn[standard]>=0.40.0",
+    "python-dotenv>=1.2.1",
+    "httpx>=0.28.1",
+    # Database
+    "asyncpg>=0.31.0",
+    "pgvector>=0.4.2",
+    # LLM
+    "langchain-core>=1.2.7",
+    "langchain-google-genai>=4.2.0",
+    "pydantic>=2.12.5",
+    # Tools
+    "beautifulsoup4>=4.14.3",
+    "ddgs>=9.10.0",
+    "wikipedia>=1.4.0",
+    "yfinance>=1.1.0",
+    # Content folder
+    "watchfiles>=1.1.1",
+    "pdfplumber>=0.11.9",
+    # Voice (CUDA libs are needed for WHISPER_DEVICE=cuda; see service/main.py)
+    "faster-whisper>=1.2.1",
+    "piper-tts>=1.4.1",
+    "nvidia-cublas-cu12>=12.4; sys_platform == 'linux'",
+    "nvidia-cudnn-cu12>=9.1,<10; sys_platform == 'linux'",
+    # Desktop + Discord
+    "evdev>=1.9.3; sys_platform == 'linux'",
+    "py-cord[voice]>=2.7.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.pytest.ini_options]
+pythonpath = ["service"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

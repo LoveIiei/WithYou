@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant Test Client</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .status.disconnected {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .status.connected {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .status.connecting {
+            background: #ffc;
+            color: #cc6;
+            border: 1px solid #fec;
+        }
+
+        .config-section {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .chat-section {
+            margin-top: 20px;
+        }
+
+        .messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            margin-left: 20%;
+        }
+
+        .message.assistant {
+            background: #f3e5f5;
+            margin-right: 20%;
+        }
+
+        .message.system {
+            background: #fff3e0;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .message .label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #667eea;
+        }
+
+        .message .content {
+            color: #333;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+        }
+
+        .stats {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Assistant Test Client</h1>
+        <p style="color: #666; margin-bottom: 20px;">WebSocket connection to your backend</p>
+
+        <div class="status disconnected" id="status">
+            ⚪ Disconnected
+        </div>
+
+        <div class="config-section">
+            <div class="input-group">
+                <label for="wsUrl">WebSocket URL:</label>
+                <input type="text" id="wsUrl" value="ws://localhost:5000/ws/chat?api_key=" placeholder="ws://localhost:5000/ws/chat?api_key=YOUR_KEY">
+            </div>
+
+            <div class="input-group">
+                <label for="userId">User ID:</label>
+                <input type="text" id="userId" value="test_user_123" placeholder="Enter your user ID">
+            </div>
+
+            <button onclick="connect()" id="connectBtn">Connect</button>
+            <button onclick="disconnect()" id="disconnectBtn" disabled>Disconnect</button>
+            <button onclick="clearMessages()">Clear Chat</button>
+        </div>
+
+        <div class="chat-section">
+            <div class="messages" id="messages">
+                <div class="message system">
+                    <div class="content">👋 Connect to the backend to start chatting</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="messageInput" placeholder="Type your message..." disabled onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()" id="sendBtn" disabled>Send</button>
+            </div>
+
+            <div class="stats" id="stats"></div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let messageCount = 0;
+
+        function updateStatus(status, message) {
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status ' + status;
+            statusEl.textContent = message;
+        }
+
+        function addMessage(type, content, extra = '') {
+            const messagesEl = document.getElementById('messages');
+            const messageEl = document.createElement('div');
+            messageEl.className = 'message ' + type;
+
+            let label = '';
+            if (type === 'user') label = 'You';
+            else if (type === 'assistant') label = '🤖 Assistant';
+            else label = 'System';
+
+            messageEl.innerHTML = `
+                <div class="label">${label}</div>
+                <div class="content">${content}</div>
+                ${extra ? `<div style="font-size: 11px; color: #999; margin-top: 5px;">${extra}</div>` : ''}
+            `;
+
+            messagesEl.appendChild(messageEl);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            messageCount++;
+        }
+
+        function connect() {
+            const wsUrl = document.getElementById('wsUrl').value;
+            const userId = document.getElementById('userId').value;
+
+            if (!userId.trim()) {
+                alert('Please enter a User ID');
+                return;
+            }
+
+            updateStatus('connecting', '🟡 Connecting...');
+
+            try {
+                ws = new WebSocket(wsUrl);
+
+                ws.onopen = () => {
+                    updateStatus('connected', '🟢 Connected');
+                    document.getElementById('connectBtn').disabled = true;
+                    document.getElementById('disconnectBtn').disabled = false;
+                    document.getElementById('messageInput').disabled = false;
+                    document.getElementById('sendBtn').disabled = false;
+                    addMessage('system', 'Connected to backend successfully!');
+                };
+
+                ws.onmessage = (event) => {
+                    const data = JSON.parse(event.data);
+                    console.log('Received:', data);
+
+                    if (data.error) {
+                        addMessage('system', '❌ Error: ' + data.error);
+                    } else if (data.type === 'emotion') {
+                        addMessage('system', `😊 Emotion: ${data.value}`);
+                    } else if (data.status === 'processing_tool') {
+                        addMessage('system', `⚙️ Processing tool: ${data.tool}...`);
+                    } else if (data.reply) {
+                        const extra = data.memories_used ? `📚 Used ${data.memories_used} memories` : '';
+                        addMessage('assistant', data.reply, extra);
+                    }
+
+                    updateStats();
+                };
+
+                ws.onerror = (error) => {
+                    console.error('WebSocket error:', error);
+                    addMessage('system', '❌ Connection error occurred');
+                    updateStatus('disconnected', '🔴 Error');
+                };
+
+                ws.onclose = () => {
+                    updateStatus('disconnected', '⚪ Disconnected');
+                    document.getElementById('connectBtn').disabled = false;
+                    document.getElementById('disconnectBtn').disabled = true;
+                    document.getElementById('messageInput').disabled = true;
+                    document.getElementById('sendBtn').disabled = true;
+                    addMessage('system', 'Disconnected from backend');
+                };
+
+            } catch (error) {
+                console.error('Error connecting:', error);
+                updateStatus('disconnected', '🔴 Connection failed');
+                alert('Failed to connect: ' + error.message);
+            }
+        }
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const userId = document.getElementById('userId').value;
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                alert('Not connected to backend');
+                return;
+            }
+
+            const payload = {
+                user_id: userId,
+                user_input: message
+            };
+
+            console.log('Sending:', payload);
+            ws.send(JSON.stringify(payload));
+
+            addMessage('user', message);
+            input.value = '';
+            updateStats();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function clearMessages() {
+            document.getElementById('messages').innerHTML = '';
+            messageCount = 0;
+            updateStats();
+        }
+
+        function updateStats() {
+            const statsEl = document.getElementById('stats');
+            statsEl.textContent = `Messages: ${messageCount}`;
+        }
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>

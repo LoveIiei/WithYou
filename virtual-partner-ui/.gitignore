@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+export_credentials.cfg
+
+# Godot .NET / C# generated files
+.mono/
+*.csproj
+*.sln

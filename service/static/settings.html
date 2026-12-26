@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Partner — Settings</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181a20;
+    --surface2: #23262f;
+    --border: #2e313a;
+    --text: #e4e4e7;
+    --text-muted: #8b8d97;
+    --accent: #6c5ce7;
+    --accent-hover: #7c6df7;
+    --danger: #e74c3c;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --radius: 8px;
+    --sidebar-w: 220px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* --- Sidebar --- */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+  }
+  .sidebar h1 {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0 20px 20px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar a:hover { color: var(--text); background: var(--surface2); }
+  .sidebar a.active {
+    color: var(--accent);
+    background: rgba(108,92,231,0.08);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+  .sidebar a svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .sidebar .spacer { flex: 1; }
+  .sidebar .reset-btn {
+    margin: 0 16px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .sidebar .reset-btn:hover { background: var(--danger); color: #fff; }
+
+  /* --- Main content --- */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 40px;
+  }
+  .main h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .main .section-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .category-panel { display: none; }
+  .category-panel.active { display: block; }
+
+  /* --- Form controls --- */
+  .field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .field:last-child { border-bottom: none; }
+  .field-info { flex: 1; margin-right: 20px; }
+  .field-label { font-size: 14px; font-weight: 500; }
+  .field-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Toggle switch */
+  .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle .slider {
+    position: absolute; inset: 0;
+    background: var(--surface2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid var(--border);
+  }
+  .toggle .slider::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 2px; top: 2px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .toggle input:checked + .slider { background: var(--accent); border-color: var(--accent); }
+  .toggle input:checked + .slider::before { transform: translateX(20px); background: #fff; }
+
+  /* Text / number / select inputs */
+  input[type="text"], input[type="number"], select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    min-width: 160px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    border-color: var(--accent);
+  }
+  input[type="number"] { width: 100px; min-width: 100px; }
+  select { cursor: pointer; }
+
+  /* Range slider */
+  .range-wrap { display: flex; align-items: center; gap: 10px; }
+  .range-wrap input[type="range"] {
+    -webkit-appearance: none;
+    width: 120px;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    outline: none;
+  }
+  .range-wrap input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .range-wrap .range-val {
+    font-size: 13px;
+    color: var(--text-muted);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* Textarea */
+  textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: inherit;
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  textarea:focus { border-color: var(--accent); }
+
+  /* Personas special layout */
+  .persona-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .persona-card h4 { font-size: 14px; margin-bottom: 8px; }
+  .persona-card .field { padding: 8px 0; }
+  .persona-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-sm {
+    padding: 6px 14px;
+    font-size: 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .btn-sm:hover { background: var(--surface2); }
+  .btn-sm.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-sm.accent:hover { background: var(--accent-hover); }
+  .btn-sm.danger { border-color: var(--danger); color: var(--danger); }
+  .btn-sm.danger:hover { background: var(--danger); color: #fff; }
+
+  /* Tags input */
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-height: 36px;
+    cursor: text;
+  }
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .tag .remove { cursor: pointer; opacity: 0.7; }
+  .tag .remove:hover { opacity: 1; }
+  .tags-container input {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+    flex: 1;
+    min-width: 80px;
+    padding: 0;
+  }
+
+  /* --- Toast --- */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+
+  /* --- Loading overlay --- */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Confirm modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+  }
+  .modal h3 { margin-bottom: 8px; }
+  .modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <h1>Settings</h1>
+  <a href="#general" class="active" data-cat="general">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    General
+  </a>
+  <a href="#features" data-cat="features">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    Features
+  </a>
+  <a href="#llm" data-cat="llm">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 10v1a6 6 0 0012 0v-1"/><path d="M12 17v5m-4 0h8"/></svg>
+    LLM
+  </a>
+  <a href="#personas" data-cat="personas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Personas
+  </a>
+  <a href="#privacy" data-cat="privacy">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    Privacy
+  </a>
+  <a href="#notifications" data-cat="notifications">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+    Notifications
+  </a>
+  <a href="#desktop" data-cat="desktop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+    Desktop
+  </a>
+  <a href="#keybindings" data-cat="keybindings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h8"/></svg>
+    Keybindings
+  </a>
+  <div class="spacer"></div>
+  <button class="reset-btn" onclick="confirmReset()">Reset All to Defaults</button>
+</nav>
+
+<!-- Main content -->
+<div class="main" id="main">
+  <div class="loading" id="loading">Loading settings...</div>
+
+  <!-- General -->
+  <div class="category-panel" id="panel-general">
+    <h2>General</h2>
+    <p class="section-desc">App preferences and basic configuration.</p>
+    <div id="fields-general"></div>
+  </div>
+
+  <!-- Features -->
+  <div class="category-panel" id="panel-features">
+    <h2>Features</h2>
+    <p class="section-desc">Enable or disable assistant capabilities.</p>
+    <div id="fields-features"></div>
+  </div>
+
+  <!-- LLM -->
+  <div class="category-panel" id="panel-llm">
+    <h2>LLM</h2>
+    <p class="section-desc">Language model configuration.</p>
+    <div id="fields-llm"></div>
+  </div>
+
+  <!-- Personas -->
+  <div class="category-panel" id="panel-personas">
+    <h2>Personas</h2>
+    <p class="section-desc">Manage active persona and custom persona definitions.</p>
+    <div id="fields-personas"></div>
+  </div>
+
+  <!-- Privacy -->
+  <div class="category-panel" id="panel-privacy">
+    <h2>Privacy</h2>
+    <p class="section-desc">Data retention and privacy controls.</p>
+    <div id="fields-privacy"></div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="category-panel" id="panel-notifications">
+    <h2>Notifications</h2>
+    <p class="section-desc">Notification preferences and quiet hours.</p>
+    <div id="fields-notifications"></div>
+  </div>
+
+  <!-- Desktop -->
+  <div class="category-panel" id="panel-desktop">
+    <h2>Desktop</h2>
+    <p class="section-desc">Desktop control, camera, and gesture settings.</p>
+    <div id="fields-desktop"></div>
+  </div>
+
+  <!-- Keybindings -->
+  <div class="category-panel" id="panel-keybindings">
+    <h2>Keybindings</h2>
+    <p class="section-desc">Keyboard shortcuts (lowercase, use + for modifiers like ctrl+shift+s).</p>
+    <div id="fields-keybindings"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Reset confirm modal -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <h3>Reset All Settings</h3>
+    <p>This will reset every setting to its default value. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn-sm danger" onclick="doReset()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = window.location.origin;
+const USER_ID = 'default_user';
+const API_KEY = new URLSearchParams(window.location.search).get('api_key') || '';
+
+let settings = {};
+let saveTimers = {};
+
+// ── API helpers ──
+
+function apiUrl(path) {
+  const sep = path.includes('?') ? '&' : '?';
+  return `${API_BASE}${path}${sep}user_id=${encodeURIComponent(USER_ID)}&api_key=${encodeURIComponent(API_KEY)}`;
+}
+
+async function fetchSettings() {
+  const res = await fetch(apiUrl('/api/settings'));
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  return data.settings;
+}
+
+async function saveCategory(category, data) {
+  const res = await fetch(apiUrl('/api/settings/category'), {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_id: USER_ID, category, settings: data })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+async function resetAll() {
+  const res = await fetch(apiUrl('/api/settings/reset'), { method: 'POST' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+// ── Toast ──
+
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast ${type} show`;
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ── Category field schemas ──
+// Describes how to render each field per category
+
+const SCHEMA = {
+  general: [
+    { key: 'theme', label: 'Theme', desc: 'UI color scheme', type: 'select', options: ['dark','light','auto'] },
+    { key: 'language', label: 'Language', desc: 'Interface language code', type: 'text' },
+    { key: 'timezone', label: 'Timezone', desc: 'For scheduling (e.g. America/New_York)', type: 'text' },
+    { key: 'voice_enabled', label: 'Voice Enabled', desc: 'Enable voice input and output', type: 'bool' },
+    { key: 'auto_start_voice', label: 'Auto-Start Voice', desc: 'Automatically start voice mode on launch', type: 'bool' },
+  ],
+  features: [
+    { key: 'reminders', label: 'Reminders', desc: 'Enable reminder system', type: 'bool' },
+    { key: 'insights', label: 'Proactive Insights', desc: 'Extract and surface insights from conversations', type: 'bool' },
+    { key: 'screen_analysis', label: 'Screen Analysis', desc: 'Capture screen and analyze with vision', type: 'bool' },
+    { key: 'camera_enabled', label: 'Camera', desc: 'Enable webcam vision (privacy-sensitive)', type: 'bool' },
+    { key: 'context_awareness', label: 'Context Awareness', desc: 'Track active window for context', type: 'bool' },
+    { key: 'desktop_control', label: 'Desktop Control', desc: 'Allow music playback and app launching', type: 'bool' },
+    { key: 'news_digest', label: 'News Digest', desc: 'Daily news summary feature', type: 'bool' },
+    { key: 'habit_tracking', label: 'Habit Tracking', desc: 'Track daily habits', type: 'bool' },
+    { key: 'time_tracking', label: 'Time Tracking', desc: 'Track app usage time', type: 'bool' },
+    { key: 'clipboard_manager', label: 'Clipboard Manager', desc: 'Keep clipboard history', type: 'bool' },
+    { key: 'focus_timer', label: 'Focus Timer', desc: 'Pomodoro / focus timer', type: 'bool' },
+    { key: 'gesture_control', label: 'Gesture Control', desc: 'Hand gesture mouse control via camera', type: 'bool' },
+  ],
+  llm: [
+    { key: 'model', label: 'Model', desc: 'LLM model identifier', type: 'text' },
+    { key: 'temperature', label: 'Temperature', desc: 'Sampling temperature (0.0 – 2.0)', type: 'range', min: 0, max: 2, step: 0.1 },
+    { key: 'max_tokens', label: 'Max Tokens', desc: 'Maximum output tokens (256 – 100000)', type: 'number', min: 256, max: 100000, step: 256 },
+    { key: 'streaming', label: 'Streaming', desc: 'Stream responses token-by-token', type: 'bool' },
+    { key: 'use_tools', label: 'Use Tools', desc: 'Allow LLM to invoke tools', type: 'bool' },
+    { key: 'memory_lookback', label: 'Memory Lookback', desc: 'Number of memories to retrieve (0 – 50)', type: 'number', min: 0, max: 50, step: 1 },
+  ],
+  privacy: [
+    { key: 'store_conversations', label: 'Store Conversations', desc: 'Save chat history to memory', type: 'bool' },
+    { key: 'retention_days', label: 'Retention Days', desc: 'Days to keep memories (1 – 365)', type: 'number', min: 1, max: 365, step: 1 },
+    { key: 'exclude_topics', label: 'Excluded Topics', desc: 'Topics to never store (press Enter to add)', type: 'tags' },
+    { key: 'allow_analytics', label: 'Allow Analytics', desc: 'Anonymous usage analytics', type: 'bool' },
+    { key: 'auto_insights', label: 'Auto Insights', desc: 'Automatically extract insights from conversations', type: 'bool' },
+  ],
+  notifications: [
+    { key: 'enabled', label: 'Notifications Enabled', desc: 'Master toggle for all notifications', type: 'bool' },
+    { key: 'reminders', label: 'Reminder Notifications', desc: 'Get notified for reminders', type: 'bool' },
+    { key: 'insights', label: 'Insight Notifications', desc: 'Get notified for new insights', type: 'bool' },
+    { key: 'news_digest', label: 'News Digest Notifications', desc: 'News digest alerts', type: 'bool' },
+    { key: 'quiet_hours_start', label: 'Quiet Hours Start', desc: 'No notifications after this time (HH:MM)', type: 'text' },
+    { key: 'quiet_hours_end', label: 'Quiet Hours End', desc: 'Resume notifications at this time (HH:MM)', type: 'text' },
+    { key: 'priority_threshold', label: 'Priority Threshold', desc: 'Minimum priority level (1 – 5)', type: 'number', min: 1, max: 5, step: 1 },
+  ],
+  desktop: [
+    { key: 'music_player', label: 'Music Player', desc: 'Preferred music player command', type: 'text' },
+    { key: 'default_music_volume', label: 'Default Volume', desc: 'Default music volume (0 – 100)', type: 'range', min: 0, max: 100, step: 1 },
+    { key: 'screenshot_save_path', label: 'Screenshot Path', desc: 'Where to save screenshots', type: 'text' },
+    { key: 'clipboard_history_limit', label: 'Clipboard History Limit', desc: 'Max clipboard items (10 – 1000)', type: 'number', min: 10, max: 1000, step: 10 },
+    { key: 'camera_device_index', label: 'Camera Device', desc: 'Camera device index (0 – 10)', type: 'number', min: 0, max: 10, step: 1 },
+    { key: 'camera_comment_interval', label: 'Camera Comment Interval', desc: 'Min seconds between proactive camera comments (15 – 600)', type: 'number', min: 15, max: 600, step: 5 },
+    { key: 'camera_detail_interval', label: 'Camera Detail Interval', desc: 'Seconds between scene descriptions (10 – 300)', type: 'number', min: 10, max: 300, step: 5 },
+    { key: 'gesture_sensitivity', label: 'Gesture Sensitivity', desc: 'Cursor sensitivity for gestures (0.1 – 5.0)', type: 'range', min: 0.1, max: 5, step: 0.1 },
+    { key: 'gesture_smoothing', label: 'Gesture Smoothing', desc: 'Cursor smoothing (0 = raw, 0.95 = very smooth)', type: 'range', min: 0, max: 0.95, step: 0.05 },
+    { key: 'gesture_device_index', label: 'Gesture Camera', desc: 'Camera device for gesture control (0 – 10)', type: 'number', min: 0, max: 10, step: 1 },
+  ],
+  keybindings: [
+    { key: 'next_page', label: 'Next Page', desc: 'Navigate forward', type: 'text' },
+    { key: 'previous_page', label: 'Previous Page', desc: 'Navigate backward', type: 'text' },
+    { key: 'screenshot', label: 'Screenshot', desc: 'Capture screen', type: 'text' },
+    { key: 'toggle_settings', label: 'Toggle Settings', desc: 'Open/close settings', type: 'text' },
+    { key: 'voice_push_to_talk', label: 'Push to Talk', desc: 'Hold to record voice', type: 'text' },
+    { key: 'mute_toggle', label: 'Mute Toggle', desc: 'Mute proactive comments', type: 'text' },
+  ],
+};
+
+// ── Rendering ──
+
+function renderField(cat, field, value) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'field';
+
+  const info = document.createElement('div');
+  info.className = 'field-info';
+  info.innerHTML = `<div class="field-label">${field.label}</div><div class="field-desc">${field.desc}</div>`;
+  wrapper.appendChild(info);
+
+  const onChange = (val) => {
+    settings[cat][field.key] = val;
+    debouncedSave(cat);
+  };
+
+  if (field.type === 'bool') {
+    const label = document.createElement('label');
+    label.className = 'toggle';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = !!value;
+    input.addEventListener('change', () => onChange(input.checked));
+    const slider = document.createElement('span');
+    slider.className = 'slider';
+    label.appendChild(input);
+    label.appendChild(slider);
+    wrapper.appendChild(label);
+  }
+  else if (field.type === 'select') {
+    const select = document.createElement('select');
+    field.options.forEach(opt => {
+      const o = document.createElement('option');
+      o.value = opt; o.textContent = opt;
+      if (opt === value) o.selected = true;
+      select.appendChild(o);
+    });
+    select.addEventListener('change', () => onChange(select.value));
+    wrapper.appendChild(select);
+  }
+  else if (field.type === 'range') {
+    const wrap = document.createElement('div');
+    wrap.className = 'range-wrap';
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.min = field.min; input.max = field.max; input.step = field.step;
+    input.value = value;
+    const valSpan = document.createElement('span');
+    valSpan.className = 'range-val';
+    valSpan.textContent = Number(value).toFixed(field.step < 1 ? 1 : 0);
+    input.addEventListener('input', () => {
+      const v = parseFloat(input.value);
+      valSpan.textContent = v.toFixed(field.step < 1 ? 1 : 0);
+      onChange(v);
+    });
+    wrap.appendChild(input);
+    wrap.appendChild(valSpan);
+    wrapper.appendChild(wrap);
+  }
+  else if (field.type === 'number') {
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.min = field.min; input.max = field.max; input.step = field.step;
+    input.value = value;
+    input.addEventListener('change', () => {
+      let v = parseFloat(input.value);
+      if (v < field.min) v = field.min;
+      if (v > field.max) v = field.max;
+      input.value = v;
+      onChange(v);
+    });
+    wrapper.appendChild(input);
+  }
+  else if (field.type === 'tags') {
+    const container = document.createElement('div');
+    container.className = 'tags-container';
+    let tags = Array.isArray(value) ? [...value] : [];
+
+    function renderTags() {
+      container.querySelectorAll('.tag').forEach(t => t.remove());
+      tags.forEach((tag, i) => {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.innerHTML = `${tag} <span class="remove">&times;</span>`;
+        el.querySelector('.remove').addEventListener('click', () => {
+          tags.splice(i, 1);
+          renderTags();
+          onChange(tags);
+        });
+        container.insertBefore(el, container.querySelector('input'));
+      });
+    }
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Type and press Enter...';
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.trim()) {
+        e.preventDefault();
+        tags.push(input.value.trim());
+        input.value = '';
+        renderTags();
+        onChange(tags);
+      }
+    });
+    container.appendChild(input);
+    container.addEventListener('click', () => input.focus());
+    renderTags();
+
+    // Tags take full width — adjust field layout
+    wrapper.style.flexDirection = 'column';
+    wrapper.style.alignItems = 'stretch';
+    info.style.marginBottom = '8px';
+    wrapper.appendChild(container);
+  }
+  else {
+    // text
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = value || '';
+    input.addEventListener('input', () => onChange(input.value));
+    wrapper.appendChild(input);
+  }
+
+  return wrapper;
+}
+
+function renderCategory(cat) {
+  const container = document.getElementById(`fields-${cat}`);
+  if (!container) return;
+  container.innerHTML = '';
+  const data = settings[cat] || {};
+
+  if (cat === 'personas') {
+    renderPersonas(container, data);
+    return;
+  }
+
+  const fields = SCHEMA[cat] || [];
+  fields.forEach(field => {
+    container.appendChild(renderField(cat, field, data[field.key]));
+  });
+}
+
+function renderPersonas(container, data) {
+  // Active persona selector
+  const activeField = document.createElement('div');
+  activeField.className = 'field';
+  activeField.innerHTML = `<div class="field-info"><div class="field-label">Active Persona</div><div class="field-desc">Currently selected persona</div></div>`;
+  const activeInput = document.createElement('input');
+  activeInput.type = 'text';
+  activeInput.value = data.active_persona || 'default';
+  activeInput.addEventListener('input', () => {
+    settings.personas.active_persona = activeInput.value;
+    debouncedSave('personas');
+  });
+  activeField.appendChild(activeInput);
+  container.appendChild(activeField);
+
+  // Custom personas
+  const personas = data.custom_personas || {};
+  const heading = document.createElement('h3');
+  heading.textContent = 'Custom Personas';
+  heading.style.cssText = 'margin: 24px 0 12px; font-size: 16px;';
+  container.appendChild(heading);
+
+  Object.entries(personas).forEach(([id, persona]) => {
+    container.appendChild(renderPersonaCard(id, persona));
+  });
+
+  // Add persona button
+  const addBtn = document.createElement('button');
+  addBtn.className = 'btn-sm accent';
+  addBtn.textContent = '+ Add Persona';
+  addBtn.style.marginTop = '8px';
+  addBtn.addEventListener('click', () => {
+    const id = `persona_${Date.now()}`;
+    if (!settings.personas.custom_personas) settings.personas.custom_personas = {};
+    settings.personas.custom_personas[id] = {
+      name: 'New Persona',
+      system_prompt: 'You are a helpful assistant.',
+      temperature: null,
+      greeting: 'Hello! How can I help you?'
+    };
+    renderCategory('personas');
+    debouncedSave('personas');
+  });
+  container.appendChild(addBtn);
+}
+
+function renderPersonaCard(id, persona) {
+  const card = document.createElement('div');
+  card.className = 'persona-card';
+
+  const update = (key, val) => {
+    settings.personas.custom_personas[id][key] = val;
+    debouncedSave('personas');
+  };
+
+  card.innerHTML = `
+    <div class="field">
+      <div class="field-info"><div class="field-label">Name</div></div>
+    </div>
+    <div class="field">
+      <div class="field-info"><div class="field-label">Greeting</div></div>
+    </div>
+    <div class="field" style="flex-direction:column;align-items:stretch;">
+      <div class="field-info" style="margin-bottom:8px"><div class="field-label">System Prompt</div></div>
+    </div>
+    <div class="field">
+      <div class="field-info"><div class="field-label">Temperature Override</div><div class="field-desc">Leave empty to use global setting</div></div>
+    </div>
+  `;
+
+  const fields = card.querySelectorAll('.field');
+
+  // Name
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text'; nameInput.value = persona.name || '';
+  nameInput.addEventListener('input', () => update('name', nameInput.value));
+  fields[0].appendChild(nameInput);
+
+  // Greeting
+  const greetInput = document.createElement('input');
+  greetInput.type = 'text'; greetInput.value = persona.greeting || '';
+  greetInput.addEventListener('input', () => update('greeting', greetInput.value));
+  fields[1].appendChild(greetInput);
+
+  // System prompt
+  const promptArea = document.createElement('textarea');
+  promptArea.value = persona.system_prompt || '';
+  promptArea.addEventListener('input', () => update('system_prompt', promptArea.value));
+  fields[2].appendChild(promptArea);
+
+  // Temperature
+  const tempInput = document.createElement('input');
+  tempInput.type = 'number'; tempInput.min = 0; tempInput.max = 2; tempInput.step = 0.1;
+  tempInput.value = persona.temperature != null ? persona.temperature : '';
+  tempInput.placeholder = 'default';
+  tempInput.addEventListener('change', () => {
+    const v = tempInput.value === '' ? null : parseFloat(tempInput.value);
+    update('temperature', v);
+  });
+  fields[3].appendChild(tempInput);
+
+  // Delete button
+  const actions = document.createElement('div');
+  actions.className = 'persona-actions';
+  const delBtn = document.createElement('button');
+  delBtn.className = 'btn-sm danger';
+  delBtn.textContent = 'Delete';
+  delBtn.addEventListener('click', () => {
+    delete settings.personas.custom_personas[id];
+    renderCategory('personas');
+    debouncedSave('personas');
+  });
+  actions.appendChild(delBtn);
+  card.appendChild(actions);
+
+  return card;
+}
+
+// ── Save with debounce ──
+
+function debouncedSave(cat) {
+  clearTimeout(saveTimers[cat]);
+  saveTimers[cat] = setTimeout(() => doSave(cat), 600);
+}
+
+async function doSave(cat) {
+  try {
+    await saveCategory(cat, settings[cat]);
+    toast(`${cat} saved`);
+  } catch (e) {
+    toast(`Error saving ${cat}: ${e.message}`, 'error');
+  }
+}
+
+// ── Navigation ──
+
+function switchCategory(cat) {
+  document.querySelectorAll('.sidebar a').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
+  document.querySelectorAll('.category-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${cat}`));
+}
+
+document.querySelectorAll('.sidebar a[data-cat]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    switchCategory(a.dataset.cat);
+  });
+});
+
+// ── Reset ──
+
+function confirmReset() { document.getElementById('resetModal').classList.add('show'); }
+function closeModal() { document.getElementById('resetModal').classList.remove('show'); }
+async function doReset() {
+  closeModal();
+  try {
+    await resetAll();
+    settings = await fetchSettings();
+    Object.keys(SCHEMA).forEach(renderCategory);
+    renderCategory('personas');
+    toast('All settings reset to defaults');
+  } catch (e) {
+    toast(`Reset failed: ${e.message}`, 'error');
+  }
+}
+
+// ── Init ──
+
+(async () => {
+  try {
+    settings = await fetchSettings();
+    document.getElementById('loading').style.display = 'none';
+    Object.keys(SCHEMA).forEach(renderCategory);
+    renderCategory('personas');
+    switchCategory('general');
+  } catch (e) {
+    document.getElementById('loading').textContent = `Failed to load settings: ${e.message}`;
+  }
+})();
+</script>
+</body>
+</html>

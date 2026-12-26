@@ -1,0 +1,18 @@
+services:
+  # PostgreSQL with pgvector. Credentials come from .env (POSTGRES_USER / POSTGRES_PASSWORD).
+  # Note: they only take effect when the data volume is first created.
+  db:
+    image: docker.io/pgvector/pgvector:pg15
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:?set POSTGRES_USER in .env}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      - POSTGRES_DB=aidb
+    ports:
+      # Loopback only — the service runs on this host; nothing else needs the DB.
+      - "127.0.0.1:5432:5432"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,491 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://settings.gd" id="1"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="General" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="ThemeContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/ThemeContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Theme:"
+
+[node name="ThemeOption" type="OptionButton" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/ThemeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 3
+selected = 0
+popup/item_0/text = "Dark"
+popup/item_0/id = 0
+popup/item_1/text = "Light"
+popup/item_1/id = 1
+popup/item_2/text = "Auto"
+popup/item_2/id = 2
+
+[node name="LanguageContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/LanguageContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Language:"
+
+[node name="LanguageOption" type="OptionButton" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/LanguageContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 5
+selected = 0
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Español"
+popup/item_1/id = 1
+popup/item_2/text = "Français"
+popup/item_2/id = 2
+popup/item_3/text = "Deutsch"
+popup/item_3/id = 3
+popup/item_4/text = "中文"
+popup/item_4/id = 4
+
+[node name="TimezoneContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/TimezoneContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Timezone:"
+
+[node name="TimezoneLineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/TimezoneContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "UTC"
+
+[node name="VoiceEnabledContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VoiceEnabledCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/VoiceEnabledContainer"]
+layout_mode = 2
+text = "Enable Voice Input/Output"
+
+[node name="AutoStartVoiceContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AutoStartVoiceCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/General/ScrollContainer/VBoxContainer/AutoStartVoiceContainer"]
+layout_mode = 2
+text = "Auto-start Voice Mode on Launch"
+
+[node name="Features" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="RemindersCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Reminders"
+
+[node name="InsightsCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Proactive Insights"
+
+[node name="ScreenAnalysisCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Screen Capture & Vision Analysis"
+
+[node name="CameraEnabledCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Webcam Vision (Person Greeting & Object Recognition)"
+
+[node name="ContextAwarenessCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Context Awareness (Track Active Window)"
+
+[node name="DesktopControlCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Desktop Control (Music/Apps)"
+
+[node name="NewsDigestCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "News Digest"
+
+[node name="HabitTrackingCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Habit Tracking"
+
+[node name="TimeTrackingCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Time/App Usage Tracking"
+
+[node name="ClipboardManagerCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Clipboard History Manager"
+
+[node name="FocusTimerCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Features/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Focus/Pomodoro Timer"
+
+[node name="LLM" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="ModelContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/ModelContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Model ID:"
+
+[node name="ModelLineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/ModelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "gemini-2.0-flash-exp"
+
+[node name="TemperatureContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/TemperatureContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Temperature (0.0 - 2.0):"
+
+[node name="TemperatureSlider" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/TemperatureContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 2.0
+step = 0.1
+value = 0.7
+
+[node name="ValueLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/TemperatureContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "0.7"
+
+[node name="MaxTokensContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/MaxTokensContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Max Tokens:"
+
+[node name="MaxTokensSpinBox" type="SpinBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/MaxTokensContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 256.0
+max_value = 100000.0
+value = 8192.0
+step = 256.0
+
+[node name="StreamingCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Enable Streaming Responses"
+
+[node name="UseToolsCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Allow LLM to Use Tools"
+
+[node name="MemoryLookbackContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/MemoryLookbackContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Memory Lookback:"
+
+[node name="MemoryLookbackSpinBox" type="SpinBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/LLM/ScrollContainer/VBoxContainer/MemoryLookbackContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 50.0
+value = 10.0
+
+[node name="Privacy" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="StoreConversationsCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Store Conversations to Memory"
+
+[node name="RetentionDaysContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer/VBoxContainer/RetentionDaysContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Retention Days (1-365):"
+
+[node name="RetentionDaysSpinBox" type="SpinBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer/VBoxContainer/RetentionDaysContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 365.0
+value = 90.0
+
+[node name="AllowAnalyticsCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Allow Anonymous Usage Analytics"
+
+[node name="AutoInsightsCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Privacy/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Auto-extract Insights from Conversations"
+
+[node name="Notifications" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="EnabledCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Enable All Notifications"
+
+[node name="RemindersCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Reminder Notifications"
+
+[node name="InsightsCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Insight Notifications"
+
+[node name="NewsDigestCheck" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "News Digest Notifications"
+
+[node name="QuietHoursStartContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer/QuietHoursStartContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Quiet Hours Start (HH:MM):"
+
+[node name="QuietHoursStartLineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer/QuietHoursStartContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "22:00"
+
+[node name="QuietHoursEndContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer/QuietHoursEndContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Quiet Hours End (HH:MM):"
+
+[node name="QuietHoursEndLineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer/QuietHoursEndContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "07:00"
+
+[node name="PriorityThresholdContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer/PriorityThresholdContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Priority Threshold (1-5):"
+
+[node name="PriorityThresholdSpinBox" type="SpinBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Notifications/ScrollContainer/VBoxContainer/PriorityThresholdContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 5.0
+value = 3.0
+
+[node name="Desktop" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="MusicPlayerContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/MusicPlayerContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Music Player:"
+
+[node name="MusicPlayerLineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/MusicPlayerContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "mpv"
+
+[node name="DefaultMusicVolumeContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/DefaultMusicVolumeContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Default Music Volume (0-100):"
+
+[node name="DefaultMusicVolumeSlider" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/DefaultMusicVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 70.0
+
+[node name="ValueLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/DefaultMusicVolumeContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "70"
+
+[node name="ScreenshotSavePathContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/ScreenshotSavePathContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Screenshot Save Path:"
+
+[node name="ScreenshotSavePathLineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/ScreenshotSavePathContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "~/Pictures/Screenshots"
+
+[node name="ClipboardHistoryLimitContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/ClipboardHistoryLimitContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Clipboard History Limit:"
+
+[node name="ClipboardHistoryLimitSpinBox" type="SpinBox" parent="Panel/MarginContainer/VBoxContainer/TabContainer/Desktop/ScrollContainer/VBoxContainer/ClipboardHistoryLimitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 10.0
+max_value = 1000.0
+value = 100.0
+step = 10.0
+
+[node name="StatusBar" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/StatusBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ready"
+
+[node name="ButtonBar" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="ResetButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/ButtonBar"]
+layout_mode = 2
+text = "Reset to Defaults"
+
+[node name="CloseButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/ButtonBar"]
+layout_mode = 2
+text = "Close"

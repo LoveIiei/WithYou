@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Secrets — never commit
+.env
+.env.*
+!.env_template
+*.pem
+*.key
+secrets/
+
+# Godot export output
+output/
+
+# Editor / OS / local AI assistant files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.github/copilot-instructions.md
+*.log
+
+# Local-only root docs (README is published)
+/*.md
+!/README.md
+
+# Large / generated artifacts
+models/
+*.pt
+*.onnx
+*.wav
